@@ -10,3 +10,8 @@ vim.g.autoformat = false
 
 -- Disable relative numbers
 vim.opt.relativenumber = false
+
+-- git-bash sets SHELL=/bin/bash.exe, which breaks nvim-treesitter's `cmd /C ... rmdir /s /q` calls
+if vim.fn.has("win32") == 1 then
+  vim.opt.shell = vim.fn.executable("pwsh") == 1 and "pwsh" or "cmd.exe"
+end
